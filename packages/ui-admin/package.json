@@ -9,7 +9,7 @@
     "start": "ui5 serve --port 8081"
   },
   "devDependencies": {
-    "@ui5/cli": "4.0.73",
+    "@ui5/cli": "4.1.0",
     "rimraf": "6.1.4",
     "ui5-cap-event-app-server": "*",
     "ui5-middleware-cap": "3.3.6",
