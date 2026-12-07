@@ -28,7 +28,7 @@
     "rimraf": "6.1.4"
   },
   "devDependencies": {
-    "lockfile-lint": "5.1.0"
+    "lockfile-lint": "5.1.1"
   },
   "workspaces": [
     "packages/*"
