@@ -9,7 +9,6 @@ service EventRegistrationService @(requires:'authenticated-user')  {
         'EDIT',   // for creating a draft from an existing element
         'PATCH',  // for modifying fields in a draft
         'SAVE'    // for persisting a draft into a real data element
-        // 'UPDATE', // FIXME: currently, this is needed for overriding an existing entity with a draft, but it should not, as it would allow everyone to update other users
       ],
       to : 'Employee'
     },
@@ -30,5 +29,23 @@ service EventRegistrationService @(requires:'authenticated-user')  {
     }
   ]) as projection on my.Person;
   
-  entity FamilyMember as projection on my.FamilyMember;
+  // Restrictions are not inherited by composition children exposed as separate entity sets,
+  // so FamilyMember needs its own restrictions, checking ownership via the parent Person
+  entity FamilyMember @(restrict : [
+    {
+      grant : [
+        'READ',
+        'WRITE'
+      ],
+      to : 'Employee',
+      where : 'MainPerson.Email = $user.id' // users can only see and modify family members of their own registration
+    },
+    {
+      grant : [
+        'READ',
+        'WRITE'
+      ],
+      to : 'Admin'
+    }
+  ]) as projection on my.FamilyMember;
 }
