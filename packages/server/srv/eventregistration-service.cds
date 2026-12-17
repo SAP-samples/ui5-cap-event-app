@@ -49,3 +49,10 @@ service EventRegistrationService @(requires:'authenticated-user')  {
     }
   ]) as projection on my.FamilyMember;
 }
+
+// The e-mail address identifies the owner of a registration (see the "where" conditions above).
+// It is set on server side from the logged-in user (see eventregistration-service.js) and must
+// not be changed by clients, otherwise users could hand over their data to someone else.
+annotate EventRegistrationService.Person with {
+  Email @readonly;
+}
