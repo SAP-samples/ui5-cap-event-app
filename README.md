@@ -28,10 +28,7 @@ Further details about how the functionality is implemented can be found [in the 
 
     ```sh
     npm install
-    npm rebuild better-sqlite3
     ```
-
-    > **Note:** This project uses `ignore-scripts=true` in `.npmrc` for supply-chain security. The `npm rebuild better-sqlite3` step is needed to compile the native SQLite bindings that are blocked by this setting.
 
 ## Running the Project
 
@@ -55,7 +52,7 @@ npm run build
 
 After building the individual packages, the build results will be copied to the central `dist` folder. The resulting package inside the `dist` folder consists of the CDS server hosting the form UI and the admin UI as well as a sandbox Fiori launchpad to start the individual UIs.
 
-To start the generated package, run `npm install` and `npm start` inside the `dist` folder. This installs the dependencies and starts the CDS server hosting the UIs. If install scripts are disabled in your npm configuration (`ignore-scripts=true`), also run `npm rebuild better-sqlite3 --ignore-scripts=false` before `npm start` to compile the native SQLite bindings. Now the sandbox Fiori launchpad can be opened on http://localhost:4004/.
+To start the generated package, run `npm install` and `npm start` inside the `dist` folder. This installs the dependencies and starts the CDS server hosting the UIs. Now the sandbox Fiori launchpad can be opened on http://localhost:4004/.
 
 ## Debugging the Project
 

@@ -138,7 +138,7 @@ this.on('CREATE', 'Person', (req, next) => {
 });
 ```
 
-Mock authentication is used in this sample. The roles and users are defined in the file [`.cdsrc.json`](../packages/server/.cdsrc.json). In CDS 9, mock users are configured under `requires.auth` with the user's email as the key (this is what `$user.id` resolves to at runtime). Never use mock authentication (plaintext passwords!) in production scenarios! Only use [token-based authentication](https://cap.cloud.sap/docs/node.js/authentication#jwt) in production!
+Mock authentication is used in this sample. The roles and users are defined in the file [`.cdsrc.json`](../packages/server/.cdsrc.json). Mock users are configured under `requires.auth` with the user's email as the key (this is what `$user.id` resolves to at runtime). Never use mock authentication (plaintext passwords!) in production scenarios! Only use [token-based authentication](https://cap.cloud.sap/docs/node.js/authentication#jwt) in production!
 
 There are plenty of annotations describing the data in [`eventregistration-service-annotations.cds`](../packages/server/srv/eventregistration-service-annotations.cds). The most important ones:
 
@@ -693,7 +693,7 @@ As the project is setup as a mono repository the overall project will be run wit
 
 The `package.json` contains scripts to build, start, or watch the CAP server. The `@sap/cds-dk` development toolkit is included as a local devDependency (no global install required).
 
-The project uses [`@cap-js/sqlite`](https://github.com/cap-js/cds-dbs/tree/main/sqlite) for the in-memory database (based on `better-sqlite3`). This is a CDS plugin that auto-registers — the only configuration needed is in the `cds` section of `package.json`:
+The project uses [`@cap-js/sqlite`](https://github.com/cap-js/cds-dbs/tree/main/sqlite) for the in-memory database (based on the SQLite module built into Node.js, `node:sqlite`, so no native add-on needs to be compiled). This is a CDS plugin that auto-registers — the only configuration needed is in the `cds` section of `package.json`:
 
 ```json
 {
