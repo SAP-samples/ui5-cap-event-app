@@ -138,6 +138,14 @@ this.on('CREATE', 'Person', (req, next) => {
 });
 ```
 
+As the e-mail address identifies the owner of a dataset (it is used in the `where` conditions above), clients must not be able to change it. Otherwise, users could hand over their registration to someone else, or claim another user's e-mail address when creating a registration. Hiding the field in the UI is not sufficient, as the OData service can be called directly. Therefore, the `Email` element is annotated as `@readonly` in [`eventregistration-service.cds`](../packages/server/srv/eventregistration-service.cds). CAP then ignores any value sent by the client for this field, while the custom handler can still set it on server side:
+
+```js
+annotate EventRegistrationService.Person with {
+  Email @readonly;
+}
+```
+
 Mock authentication is used in this sample. The roles and users are defined in the file [`.cdsrc.json`](../packages/server/.cdsrc.json). Mock users are configured under `requires.auth` with the user's email as the key (this is what `$user.id` resolves to at runtime). Never use mock authentication (plaintext passwords!) in production scenarios! Only use [token-based authentication](https://cap.cloud.sap/docs/node.js/authentication#jwt) in production!
 
 There are plenty of annotations describing the data in [`eventregistration-service-annotations.cds`](../packages/server/srv/eventregistration-service-annotations.cds). The most important ones:
