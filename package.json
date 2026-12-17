@@ -8,7 +8,7 @@
     "build": "npm run clean && mkdirp dist && npm run build --workspaces --if-present && npm run copy",
     "copy": "npm run copy:server:gen && mkdirp dist/app && npm run copy:server:app && npm run copy:ui-form && npm run copy:ui-admin && npm run copy:server:pkgJson",
     "copy:server:app": "cpy \"packages/server/app/sandbox.html\" dist/app --rename=index.html --flat",
-    "copy:server:gen": "cpy \"packages/server/gen/srv/**\" dist",
+    "copy:server:gen": "cpy \"packages/server/gen/srv/**\" dist --dot",
     "copy:server:pkgJson": "rimraf dist/package*.json && cpy \"packages/server/package-dist.json\" dist --rename=package.json --flat",
     "copy:ui-form": "cpy \"packages/ui-form/dist/**\" dist/app/form",
     "copy:ui-admin": "cpy \"packages/ui-admin/dist/**\" dist/app/admin",
@@ -28,9 +28,12 @@
     "rimraf": "6.1.4"
   },
   "devDependencies": {
-    "lockfile-lint": "5.1.0"
+    "lockfile-lint": "5.1.1"
   },
   "workspaces": [
     "packages/*"
-  ]
+  ],
+  "engines": {
+    "node": "^22.13.0 || ^24.0.0 || ^26.0.0"
+  }
 }

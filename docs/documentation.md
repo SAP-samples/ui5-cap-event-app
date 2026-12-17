@@ -107,11 +107,34 @@ Administrators simply get all privileges (note the `WRITE` shortcut):
     }
 ```
 
+`FamilyMember` needs its own restrictions. The restrictions of `Person` are *not* inherited by its composition children when they are exposed as a separate entity set: without an own `@restrict` annotation, any authenticated user could read and delete all family members directly via `/odata/v4/event-registration/FamilyMember`, even though the UI only accesses them through their `Person`. Simply not exposing `FamilyMember` in the service is not sufficient either, as CAP then auto-exposes the composition child, which can still be read directly. The ownership check uses a path expression that navigates to the parent `Person` and compares its `Email`:
+
+```js
+  entity FamilyMember @(restrict : [
+    {
+      grant : [
+        'READ',
+        'WRITE'
+      ],
+      to : 'Employee',
+      where : 'MainPerson.Email = $user.id' // users can only see and modify family members of their own registration
+    },
+    {
+      grant : [
+        'READ',
+        'WRITE'
+      ],
+      to : 'Admin'
+    }
+  ]) as projection on my.FamilyMember;
+```
+
 The e-mail address is not entered by the user (and not editable in the UI), but added from user data on server side when a new dataset is created. This is happening in custom code in [`eventregistration-service.js`](../packages/server/srv/eventregistration-service.js):
 
 ```js
-srv.on('NEW', 'Person', (req, next) => {
+this.on('CREATE', 'Person', (req, next) => {
   req.data.Email = req.user.id; // add user e-mail to the dataset (not entered in the UI, but derived from logged-in user)
+  return next();
 });
 ```
 
