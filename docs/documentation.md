@@ -148,6 +148,13 @@ annotate EventRegistrationService.Person with {
 
 Mock authentication is used in this sample. The roles and users are defined in the file [`.cdsrc.json`](../packages/server/.cdsrc.json). Mock users are configured under `requires.auth` with the user's email as the key (this is what `$user.id` resolves to at runtime). Never use mock authentication (plaintext passwords!) in production scenarios! Only use [token-based authentication](https://cap.cloud.sap/docs/node.js/authentication#jwt) in production!
 
+Besides mock authentication, the sample deliberately leaves out some aspects that a productive application needs:
+
+* **Persistent database:** The data is kept in an in-memory SQLite database, which is filled with the sample data on every start and lost on restart. This keeps the sample free of any setup. Productive applications use a persistent database like [SAP HANA Cloud](https://cap.cloud.sap/docs/guides/databases/hana) or [PostgreSQL](https://cap.cloud.sap/docs/guides/databases/postgres).
+* **Rate limiting:** The server does not limit the number of requests per user or client. In productive deployments, this is usually handled in front of the application, e.g. by the SAP BTP application router, SAP API Management, or a load balancer, rather than in each application process.
+
+CAP itself already applies some limits out of the box: request bodies larger than 100 KB are rejected (HTTP 413), string lengths defined in the model (like `String(100)`) are enforced, and read requests return at most 1000 entries per page.
+
 There are plenty of annotations describing the data in [`eventregistration-service-annotations.cds`](../packages/server/srv/eventregistration-service-annotations.cds). The most important ones:
 
 * Translatable UI texts are referenced as `'{i18n>translationKey}'` and fetched from the respective language file in the [`_i18n`](../packages/server/_i18n) subdirectory.
