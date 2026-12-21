@@ -12,7 +12,7 @@
   "devDependencies": {
     "@sap/cds-dk": "10.2.1",
     "cds-plugin-ui5": "0.17.5",
-    "rimraf": "6.1.4",
+    "rimraf": "6.1.5",
     "ui5-cap-event-app-ui-admin": "*",
     "ui5-cap-event-app-ui-form": "*"
   },
